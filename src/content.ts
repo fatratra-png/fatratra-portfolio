@@ -57,6 +57,8 @@ export const content: Content = {
     { name: "REST APIs", group: "Backend" },
     { name: "PostgreSQL", group: "Backend" },
     { name: "Supabase", group: "Backend" },
+    { name: "Neon", group: "Backend" },
+    { name: "Python", group: "Backend" },
     { name: "React Native", group: "Mobile" },
     { name: "Kotlin", group: "Mobile" },
     { name: "Dart", group: "Mobile" },
@@ -145,7 +147,18 @@ export const content: Content = {
       liveLabel:"Visit site",
       githubUrl:"https://github.com/dinozaoro/aahaarloop",
       logo:"/assets/aahaarloop.png"
-    }
+    },
+    {
+      id: 8,
+      title: "Olympe",
+      description:
+        "An accessibility app that makes the web readable for everyone: it reads pages aloud, adapts the display and takes plain-language requests, in French, Malagasy and English. Built at the Inclusion à travers le digital hackathon in Antananarivo.",
+      tags: ["Next.js", "React Native", "TypeScript", "Neon", "Zod", "ElevenLabs"],
+      liveUrl: "https://olympe-mg.vercel.app",
+      liveLabel: "Visit site",
+      githubUrl: "https://github.com/orbyte-1024/olympe",
+      logo: "/assets/olympe.jpg",
+    },
   ],
 
   socials: [

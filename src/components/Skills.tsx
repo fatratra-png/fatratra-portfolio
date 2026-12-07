@@ -1,6 +1,13 @@
+import { useRef } from 'react'
+import { motion } from 'motion/react'
 import { content, type SkillGroup } from '../content'
 
-const groups: SkillGroup[] = ['Interfaces', 'Backend', 'Mobile', 'Tools']
+const colors: Record<SkillGroup, string> = {
+  Interfaces: 'electric',
+  Backend: 'light',
+  Mobile: 'outline',
+  Tools: 'grey',
+}
 
 const techIcons: Record<string, string> = {
   TypeScript: 'typescript',
@@ -12,6 +19,8 @@ const techIcons: Record<string, string> = {
   'REST APIs': 'swagger',
   PostgreSQL: 'postgresql',
   Supabase: 'supabase',
+  Neon: 'neon',
+  Python: 'python',
   'React Native': 'react',
   Kotlin: 'kotlin',
   Dart: 'dart',
@@ -20,53 +29,50 @@ const techIcons: Record<string, string> = {
   Vercel: 'vercel',
 }
 
-export default function Skills() {
-  return (
-    <section id="stack" className="section stack">
-      <div className="wrap">
-        <header className="section-head stack__head" data-reveal>
-          <p className="label">Stack</p>
-          <div className="section-head__row">
-            <h2 className="section-title">Tools I reach for.</h2>
-            <p className="section-head__note">
-              Databases, APIs, and the screens that talk to them.
-            </p>
-          </div>
-        </header>
+// Fixed tilts, so the pile looks the same on every visit.
+const tilts = [-8, 5, -3, 9, -6, 2, 7, -10, 4, -2, 8, -5, 3, -7, 6, -4, 10]
 
-        <div className="stack__grid">
-          {groups.map((group, index) => {
-            const skills = content.skills.filter((skill) => skill.group === group)
-            return (
-              <div
-                className="stack__group"
-                key={group}
-                data-reveal
-                style={{ transitionDelay: `${index * 70}ms` }}
+// The tools fall into a pile when you arrive (useSiteMotion); grab and throw them around.
+export default function Skills() {
+  const box = useRef<HTMLDivElement>(null)
+  return (
+    <section id="stack" className="stack panel panel--dark">
+      <h2 className="stack__title">Stack</h2>
+      <ul className="stack__legend" aria-label="Colour key">
+        {(Object.keys(colors) as SkillGroup[]).map((group) => (
+          <li key={group} className={`chip chip--${colors[group]}`}>
+            {group}
+          </li>
+        ))}
+      </ul>
+      <div className="stack__pile" ref={box}>
+        <ul aria-label="Tools I use">
+          {content.skills.map((skill, i) => (
+            <li key={skill.name} className="stack__drop">
+              <motion.span
+                className={`chip chip--big chip--${colors[skill.group]}`}
+                style={{ rotate: tilts[i % tilts.length] }}
+                drag
+                dragConstraints={box}
+                dragElastic={0.25}
+                dragTransition={{ power: 0.35, timeConstant: 260 }}
+                whileHover={{ scale: 1.06 }}
+                whileDrag={{ scale: 1.12, rotate: 0, zIndex: 5 }}
+                data-cursor="drag"
               >
-                <h3 className="stack__group-title">
-                  <span className="stack__dot" aria-hidden="true" />
-                  {group}
-                </h3>
-                <ul>
-                  {skills.map((skill) => (
-                    <li key={skill.name}>
-                      <span
-                        className="stack__icon"
-                        aria-hidden="true"
-                        style={{
-                          maskImage: `url(/assets/tech/${techIcons[skill.name]}.svg)`,
-                          WebkitMaskImage: `url(/assets/tech/${techIcons[skill.name]}.svg)`,
-                        }}
-                      />
-                      {skill.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </div>
+                <span
+                  className="chip__icon"
+                  aria-hidden="true"
+                  style={{
+                    maskImage: `url(/assets/tech/${techIcons[skill.name]}.svg)`,
+                    WebkitMaskImage: `url(/assets/tech/${techIcons[skill.name]}.svg)`,
+                  }}
+                />
+                {skill.name}
+              </motion.span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

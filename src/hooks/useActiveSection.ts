@@ -12,7 +12,8 @@ export function useActiveSection(sectionIds: string[]) {
           }
         }
       },
-      { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' },
+      // A thin band mid-screen: works however tall a section gets (the pinned work section is several screens).
+      { rootMargin: '-45% 0px -50% 0px' },
     )
 
     for (const id of sectionIds) {

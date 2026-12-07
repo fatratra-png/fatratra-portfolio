@@ -1,136 +1,122 @@
+import type { PointerEvent, ReactNode } from 'react'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 import { content } from '../content'
+import Magnetic from './Magnetic'
 import { ArrowUpRightIcon } from './icons'
 
-const pad = (value: number) => String(value).padStart(2, '0')
+const COLORS = ['dark', 'carbon']
 
+// Each project is a full screen. On wide screens they slide sideways while the section is pinned.
 export default function Projects() {
   const total = content.projects.length
-
   return (
-    <section id="work" className="section work">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="label">
-            Selected work / {pad(total)} {total === 1 ? 'project' : 'projects'}
-          </p>
-          <div className="section-head__row">
-            <h2 className="section-title">
-              Things I&apos;ve<br />
-              helped build.
-            </h2>
-            <p className="section-head__note">
-              One project per screen — scroll for the story, the stack and the
-              links.
-            </p>
-          </div>
-        </header>
-      </div>
-
-      <div className="chapters">
-        {content.projects.map((project, index) => (
-          <article
-            key={project.id}
-            className={`chapter${index % 2 ? ' chapter--flip' : ''}`}
-            aria-labelledby={`project-${project.id}`}
-          >
-            <div className="wrap chapter__inner">
-              <p className="chapter__meta">
-                <span>
-                  <span className="chapter__num">{pad(index + 1)}</span> /{' '}
-                  {pad(total)}
-                </span>
-                {project.liveUrl ? (
-                  <span className="chapter__state">
-                    <span className="live-dot" aria-hidden="true" />
-                    {project.liveLabel ?? 'Live'}
-                  </span>
-                ) : (
-                  <span className="chapter__state">Open source</span>
-                )}
-              </p>
-
-              <div className="chapter__grid">
-                <div className="chapter__body" data-reveal>
-                  <h3
-                    className="chapter__title"
-                    id={`project-${project.id}`}
-                  >
-                    {project.title}
-                  </h3>
-                  <p className="chapter__desc">{project.description}</p>
-
-                  <div className="chapter__links">
-                    {project.liveUrl && (
+    <section id="work" className="work">
+      <h2 className="sr-only">Selected work</h2>
+      <div className="work__pin">
+        <div className="work__track">
+          {content.projects.map((project, i) => (
+            <article
+              key={project.id}
+              className={`project panel panel--${COLORS[i % COLORS.length]}`}
+              aria-labelledby={`project-${project.id}`}
+            >
+              <div className="project__copy">
+                <h3 className="project__title" id={`project-${project.id}`}>
+                  {project.title}
+                </h3>
+                <p className="project__desc">{project.description}</p>
+                <ul className="project__tags" aria-label="Built with">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <div className="project__links">
+                  {project.liveUrl && (
+                    <Magnetic>
                       <a
                         className="btn btn--solid"
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-cursor="visit"
                         aria-label={`${project.liveLabel ?? 'Visit the live site'} — ${project.title}`}
                       >
-                        {project.liveLabel ?? 'Visit live site'}
+                        {project.liveLabel ?? 'Visit site'}
                         <ArrowUpRightIcon className="icon icon--sm" />
                       </a>
-                    )}
+                    </Magnetic>
+                  )}
+                  <Magnetic>
                     <a
                       className="btn"
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-cursor="code"
                       aria-label={`View the code for ${project.title}`}
                     >
                       View code
                       <ArrowUpRightIcon className="icon icon--sm" />
                     </a>
-                  </div>
+                  </Magnetic>
                 </div>
-
-                <figure className="chapter__figure" data-reveal>
-                  <div className={`chapter__plate cover--${project.id}`}>
-                    {project.logo ? (
-                      <img
-                        src={project.logo}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        onError={(event) => {
-                          event.currentTarget.style.display = 'none'
-                        }}
-                      />
-                    ) : (
-                      <HavenMock />
-                    )}
-                  </div>
-                  <figcaption className="chapter__caption">
-                    <span className="chapter__caption-label">Built with</span>
-                    <span className="chapter__stack">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </span>
-                  </figcaption>
-                </figure>
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="wrap">
-        <div className="work__more" data-reveal>
-          <p>More experiments and half-finished ideas live on GitHub.</p>
-          <a
-            className="text-link"
-            href="https://github.com/fatratra-png"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit my GitHub
-            <ArrowUpRightIcon className="icon icon--xs" />
-          </a>
+              <Tilt>
+                {project.logo ? (
+                  <img
+                    src={project.logo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={(event) => {
+                      event.currentTarget.style.display = 'none'
+                    }}
+                  />
+                ) : (
+                  <HavenMock />
+                )}
+              </Tilt>
+              <p className="project__index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+                <span>/{String(total).padStart(2, '0')}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="work__progress" aria-hidden="true">
+          <span />
         </div>
       </div>
     </section>
+  )
+}
+
+// The screenshot leans toward the pointer, like a card held in the hand.
+function Tilt({ children }: { children: ReactNode }) {
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const srx = useSpring(rx, { stiffness: 180, damping: 18 })
+  const sry = useSpring(ry, { stiffness: 180, damping: 18 })
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 16)
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 16)
+  }
+  return (
+    <div className="project__stage">
+      <motion.div
+        className="project__shot"
+        style={{ rotateX: srx, rotateY: sry }}
+        onPointerMove={move}
+        onPointerLeave={() => {
+          rx.set(0)
+          ry.set(0)
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
   )
 }
 

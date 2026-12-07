@@ -2,20 +2,6 @@ type IconProps = {
   className?: string
 }
 
-export function BoltIcon({ className = '' }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M13.6 1 4 13.35h6.28L9.9 23 20 10.4h-6.5L13.6 1Z" />
-    </svg>
-  )
-}
-
 export function ArrowUpRightIcon({ className = '' }: IconProps) {
   return (
     <svg
@@ -30,42 +16,6 @@ export function ArrowUpRightIcon({ className = '' }: IconProps) {
     >
       <path d="M6 18 18 6" />
       <path d="M8 6h10v10" />
-    </svg>
-  )
-}
-
-export function ArrowDownIcon({ className = '' }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12 4v16" />
-      <path d="m5 13 7 7 7-7" />
-    </svg>
-  )
-}
-
-export function ArrowUpIcon({ className = '' }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12 20V4" />
-      <path d="m5 11 7-7 7 7" />
     </svg>
   )
 }
