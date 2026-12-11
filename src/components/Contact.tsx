@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { content } from '../content'
 import { play } from '../lib/sound'
 import Magnetic from './Magnetic'
+import RemixTitle from './RemixTitle'
 import { CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon } from './icons'
 
 type CopyStatus = 'idle' | 'copied' | 'error'
@@ -27,15 +28,8 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact panel panel--light">
-      <h2 className="contact__title" aria-label="Let's talk">
-        <span className="contact__line" aria-hidden="true">
-          <span>Let&apos;s</span>
-        </span>
-        <span className="contact__line" aria-hidden="true">
-          <span>talk.</span>
-        </span>
-      </h2>
+    <section id="contact" className="contact">
+      <RemixTitle as="h2" take="script" text="Let's talk." className="contact__title" />
 
       <div className="contact__foot">
         <p className="contact__intro">

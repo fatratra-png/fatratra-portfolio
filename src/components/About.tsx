@@ -1,18 +1,22 @@
 import { content } from '../content'
+import RemixTitle from './RemixTitle'
 
-// One statement, set huge; words light up one by one as you scroll through it (useSiteMotion).
+// A ransom-note hello, then one statement whose words light up as you scroll through it (useSiteMotion).
 export default function About() {
   const words = content.about.join(' ').split(/\s+/)
   return (
-    <section id="about" className="about panel panel--light">
+    <section id="about" className="about">
       <div className="about__pin">
-        <h2 className="sr-only">About</h2>
+        <RemixTitle as="h2" take="cutout" text="Hello!" seed={4} className="about__hello" />
         <p className="about__text">
           {words.map((word, i) => (
             <span key={i} className="about__word">
               {word}{' '}
             </span>
           ))}
+        </p>
+        <p className="about__sign" aria-hidden="true">
+          — {content.shortName}
         </p>
       </div>
     </section>

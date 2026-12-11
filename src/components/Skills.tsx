@@ -1,12 +1,14 @@
 import { useRef } from 'react'
 import { motion } from 'motion/react'
 import { content, type SkillGroup } from '../content'
+import RemixTitle from './RemixTitle'
 
 const colors: Record<SkillGroup, string> = {
-  Interfaces: 'electric',
-  Backend: 'light',
-  Mobile: 'outline',
-  Tools: 'grey',
+  Backend: 'tomato',
+  Mobile: 'cobalt',
+  Interfaces: 'pink',
+  AI: 'lime',
+  Tools: 'paper',
 }
 
 const techIcons: Record<string, string> = {
@@ -24,20 +26,22 @@ const techIcons: Record<string, string> = {
   'React Native': 'react',
   Kotlin: 'kotlin',
   Dart: 'dart',
+  Claude: 'claude',
+  Codex: 'openai',
   Git: 'git',
   GitHub: 'github',
   Vercel: 'vercel',
 }
 
 // Fixed tilts, so the pile looks the same on every visit.
-const tilts = [-8, 5, -3, 9, -6, 2, 7, -10, 4, -2, 8, -5, 3, -7, 6, -4, 10]
+const tilts = [-8, 5, -3, 9, -6, 2, 7, -10, 4, -2, 8, -5, 3, -7, 6, -4, 10, -9, 1]
 
-// The tools fall into a pile when you arrive (useSiteMotion); grab and throw them around.
+// The tools are die-cut stickers that fall into a pile when you arrive (useSiteMotion); grab and throw them around.
 export default function Skills() {
   const box = useRef<HTMLDivElement>(null)
   return (
-    <section id="stack" className="stack panel panel--dark">
-      <h2 className="stack__title">Stack</h2>
+    <section id="stack" className="stack">
+      <RemixTitle as="h2" take="bubble" text="Stack" seed={2} className="stack__title" />
       <ul className="stack__legend" aria-label="Colour key">
         {(Object.keys(colors) as SkillGroup[]).map((group) => (
           <li key={group} className={`chip chip--${colors[group]}`}>
