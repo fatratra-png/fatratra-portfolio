@@ -9,7 +9,7 @@ export type Project = {
   logo: string;
 };
 
-export type SkillGroup = "Interfaces" | "Backend" | "Mobile" | "Tools";
+export type SkillGroup = "Interfaces" | "Backend" | "Mobile" | "AI" | "Tools";
 
 export type Skill = {
   name: string;
@@ -62,6 +62,8 @@ export const content: Content = {
     { name: "React Native", group: "Mobile" },
     { name: "Kotlin", group: "Mobile" },
     { name: "Dart", group: "Mobile" },
+    { name: "Claude", group: "AI" },
+    { name: "Codex", group: "AI" },
     { name: "Git", group: "Tools" },
     { name: "GitHub", group: "Tools" },
     { name: "Vercel", group: "Tools" },
@@ -72,7 +74,7 @@ export const content: Content = {
       id: 1,
       title: "HEI STDhub",
       description:
-        "A student platform built by HEI students, for HEI students — one shared home for campus life and its community.",
+        "The campus platform for HEI, built by students for students. Posts and announcements, course archives, real-time chat and pings over Socket.IO, and a drag-and-drop Kanban where the student office sorts everyone's suggestions. Installable as a PWA with push notifications, rate-limited and sized for 500+ users.",
       tags: ["React", "JavaScript", "Tailwind", "Express", "PostgreSQL"],
       liveUrl: "",
       githubUrl: "https://github.com/hei-tech-dev-team/hei-stdhub",
@@ -82,8 +84,8 @@ export const content: Content = {
       id: 2,
       title: "Irery",
       description:
-        "A deliberately minimal night-session companion. Launch it, connect any Bluetooth device and enjoy being irery — alone on your own terms.",
-      tags: ["React Native", "TypeScript"],
+        "Irery means alone in Malagasy: your own quiet bubble. Pick one of 19 soundscapes and the screen becomes a place, rain on a window or a moonlit sea, drawn live by shaders that react to the sound. No account, no backend, no network: everything ships inside the app.",
+      tags: ["React Native", "Expo", "Skia", "TypeScript"],
       liveUrl: "",
       githubUrl: "https://github.com/fatratra-png/irery",
       logo: "/assets/irery.png",
@@ -92,7 +94,7 @@ export const content: Content = {
       id: 3,
       title: "Haven API",
       description:
-        "A Spring Boot API for Haven: daily quotes, mood journal entries and short rest sessions, served to the mobile app.",
+        "The backend behind Haven, a small wellbeing app. A Spring Boot API that serves a daily quote, stores mood-journal entries and keeps track of short rest sessions, on PostgreSQL. It's live: try today's quote.",
       tags: ["Java", "Spring Boot", "PostgreSQL"],
       liveUrl: "https://haven-api-lz01.onrender.com/api/quotes/today",
       liveLabel: "Live API",
@@ -103,7 +105,7 @@ export const content: Content = {
       id: 4,
       title: "Erakdago",
       description:
-        "An interactive way to discover Madagascar — explore destinations, plan trips and connect with the local tourism ecosystem.",
+        "An interactive way to discover Madagascar. Explore destinations on a map, plan a trip around where you are, and connect with the local tourism scene. React Native up front, a Spring Boot and PostgreSQL API underneath.",
       tags: [
         "React Native",
         "Google Maps API",
@@ -120,7 +122,7 @@ export const content: Content = {
       id: 5,
       title: "Zahavan'ia",
       description:
-        "A Next.js experience that placed top 6 at the 2026 FANILO Hackathon (IFM).",
+        "A journalistic investigation assistant for Madagascar, in Malagasy, French and English. It takes a rumour from WhatsApp or Facebook through a real newsroom process: verify, add context, reach an expert, find an angle. The AI always shows its evidence, and the confidence score is computed by code, never by the model. Top 6 at the 2026 FANILO Hackathon (IFM).",
       tags: ["Next.js", "TypeScript", "OpenRouter", "Supabase", "Zod"],
       liveUrl: "https://zahavania.vercel.app/",
       liveLabel: "Visit site",
@@ -131,7 +133,7 @@ export const content: Content = {
       id: 6,
       title: "Feo",
       description:
-        "A music player built on the YouTube catalogue, with an AI that keeps the music going: endless radio, playlists from a sentence and mixes that learn your taste.",
+        "Henoy ara. A music player on the YouTube catalogue, with an AI that keeps the music going: endless radio, a playlist from one sentence, search by describing a song, and mixes that learn from what you finish and skip. Songs only: films, sketches and hour-long compilations are filtered out.",
       tags: ["React", "Expo", "TypeScript", "PostgreSQL", "OpenRouter"],
       liveUrl: "https://feo-swart.vercel.app",
       liveLabel: "Visit site",
@@ -141,7 +143,8 @@ export const content: Content = {
     {
       id:7,
       title: "Aahaarloop",
-      description:"Countering food surplus app in India - Conceived during Codebenders ACE BUILDERS Hackathon 2026",
+      description:
+        "Good food deserves another destination. A food-rescue workspace that gets surplus food to nearby kitchens, shelters and volunteers before its pickup deadline, with matching you can explain: distance, storage, quantity and needs. Web and Android from one monorepo, built for the Codebenders ACE BUILDERS 2026 hackathon.",
       tags:["Next.js","TypeScript","Neon","Sightengine","React Native"],
       liveUrl:"https://aahaarloop.vercel.app",
       liveLabel:"Visit site",
@@ -152,7 +155,7 @@ export const content: Content = {
       id: 8,
       title: "Olympe",
       description:
-        "An accessibility app that makes the web readable for everyone: it reads pages aloud, adapts the display and takes plain-language requests, in French, Malagasy and English. Built at the Inclusion à travers le digital hackathon in Antananarivo.",
+        "Olympe makes the web readable for everyone. It reads pages aloud, adapts text size, contrast and fonts, understands plain requests like \"make the text bigger and read the page\", and keeps working on a weak connection. No account, offline first, no health data, in French, Malagasy and English. Born at the Inclusion à travers le digital hackathon in Antananarivo.",
       tags: ["Next.js", "React Native", "TypeScript", "Neon", "Zod", "ElevenLabs"],
       liveUrl: "https://olympe-mg.vercel.app",
       liveLabel: "Visit site",

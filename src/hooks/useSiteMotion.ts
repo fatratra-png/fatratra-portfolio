@@ -21,14 +21,23 @@ export function useSiteMotion(entered: boolean) {
           const { motion, wide, mouse } = context.conditions as { motion: boolean; wide: boolean; mouse: boolean }
           if (!motion) return
 
-          // ---- Hero: the name rises letter by letter as the curtain lifts.
+          // ---- Hero: the name is already there as the moodboard scatters off it; the stickers slap down on top.
           const letters = gsap.utils.toArray<HTMLElement>('.hero__letter')
           gsap
-            .timeline({ delay: 0.55 })
-            .from('.hero__letter > span', { yPercent: 115, duration: 1.1, ease: EASE_OUT, stagger: { amount: 0.42, ease: 'power2.out' } })
-            .from('.hero__role, .hero__place', { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.35)
-            .from('.hero__lede', { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.45)
-            .from('.nav, .hero__scroll', { opacity: 0, duration: 0.6 }, 0.6)
+            .timeline({ delay: 0.1 })
+            .fromTo('.hero__arc path', { strokeDashoffset: 220 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' })
+            .fromTo(
+              '.hero__stk',
+              { opacity: 0, scale: 1.9, rotation: -18 },
+              { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.09 },
+              0.15,
+            )
+            .fromTo(
+              '.hero__note, .hero__lede, .hero__hint, .hero__scroll',
+              { opacity: 0, y: 18 },
+              { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.07 },
+              0.5,
+            )
 
           // Letters stretch upward near the pointer, like keys being pressed from above.
           if (mouse) {
@@ -67,8 +76,13 @@ export function useSiteMotion(entered: boolean) {
               { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: true } },
             )
 
-          // ---- About: pinned while its words light up in reading order.
+          // Letters paste down one at a time, each with its own overshoot.
+          const paste = (targets: string | Element[], trigger: Element | string, from: gsap.TweenVars) =>
+            gsap.from(targets, { ...from, duration: 0.7, ease: 'back.out(2)', stagger: 0.06, scrollTrigger: { trigger, start: 'top 70%' } })
+
+          // ---- About: the ransom-note hello, then the words light up in reading order while pinned.
           opening(document.querySelector('.about')!)
+          paste('.about__hello .rt-ch', '.about', { scale: 1.7, rotation: -12, opacity: 0 })
           gsap.fromTo(
             '.about__word',
             { opacity: 0.12 },
@@ -102,7 +116,7 @@ export function useSiteMotion(entered: boolean) {
             panels.forEach((panel) => {
               const range = { trigger: panel, containerAnimation: slide, start: 'left right', end: 'left 20%', scrub: true }
               gsap.from(panel.querySelector('.project__shot'), { scale: 0.7, rotation: 10, yPercent: 15, ease: 'none', scrollTrigger: range })
-              gsap.from(panel.querySelector('.project__title'), { xPercent: 40, ease: 'none', scrollTrigger: range })
+              gsap.from(panel.querySelectorAll('.project__title .rt-ch'), { yPercent: 110, rotation: 12, opacity: 0, stagger: 0.04, ease: 'none', scrollTrigger: range })
               gsap.from(panel.querySelectorAll('.project__desc, .project__tags, .project__links'), { x: 120, opacity: 0, stagger: 0.05, ease: 'none', scrollTrigger: range })
             })
           } else {
@@ -116,19 +130,22 @@ export function useSiteMotion(entered: boolean) {
                 ease: EASE_OUT,
                 scrollTrigger: { trigger: panel, start: 'top 70%' },
               })
-              gsap.from(panel.querySelector('.project__title'), {
-                xPercent: -20,
-                opacity: 0,
-                duration: 0.9,
-                ease: EASE_OUT,
-                scrollTrigger: { trigger: panel, start: 'top 70%' },
-              })
+              paste(Array.from(panel.querySelectorAll('.project__title .rt-ch')), panel, { yPercent: 110, rotation: 12, opacity: 0 })
             })
           }
 
           // ---- Stack: the tools rain down into a pile.
           opening(document.querySelector('.stack')!)
-          gsap.from('.stack__title', { yPercent: 60, opacity: 0, duration: 1, ease: EASE_OUT, scrollTrigger: { trigger: '.stack', start: 'top 60%' } })
+          gsap.from('.stack__title .rt-ch', {
+            y: () => -innerHeight * 0.5,
+            scaleX: 0.85,
+            scaleY: 1.25,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'bounce.out',
+            stagger: 0.07,
+            scrollTrigger: { trigger: '.stack', start: 'top 60%' },
+          })
           gsap.from('.stack__drop', {
             y: () => -innerHeight * gsap.utils.random(0.7, 1.2),
             rotation: () => gsap.utils.random(-120, 120),
@@ -138,19 +155,19 @@ export function useSiteMotion(entered: boolean) {
             scrollTrigger: { trigger: '.stack__pile', start: 'top 80%' },
           })
 
-          // ---- Contact: the two lines slide up out of their masks.
+          // ---- GitHub: the word rises into its selection box, then the box draws around it.
+          opening(document.querySelector('.gh')!)
+          paste('.gh__word .rt-ch', '.gh', { yPercent: 40, opacity: 0, filter: 'blur(8px)' })
+          gsap.from('.gh__word .rt__bbox', { clipPath: 'inset(0 100% 0 0)', duration: 0.6, ease: 'power2.inOut', scrollTrigger: { trigger: '.gh', start: 'top 45%' } })
+          gsap.from('.gh__kicker', { clipPath: 'inset(0 100% 0 0)', duration: 0.7, ease: 'steps(12)', scrollTrigger: { trigger: '.gh', start: 'top 70%' } })
+
+          // ---- Contact: the script letters rise and settle.
           opening(document.querySelector('.contact')!)
-          gsap.from('.contact__line > span', {
-            yPercent: 110,
-            duration: 1.1,
-            ease: EASE_OUT,
-            stagger: 0.12,
-            scrollTrigger: { trigger: '.contact', start: 'top 55%' },
-          })
+          paste('.contact__title .rt-ch', '.contact', { yPercent: 60, rotation: -10, scale: 0.8, opacity: 0 })
           gsap.from('.contact__foot > *', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.contact__foot', start: 'top 90%' } })
 
           // ---- Big type leans with scroll speed, then settles.
-          const skewTargets = '.project__title, .stack__title, .contact__line'
+          const skewTargets = '.project__title, .stack__title, .contact__title'
           const skew = gsap.quickTo(skewTargets, 'skewY', { duration: 0.6, ease: 'power3.out' })
           ScrollTrigger.create({
             onUpdate: (self) => skew(gsap.utils.clamp(-6, 6, self.getVelocity() / -400)),

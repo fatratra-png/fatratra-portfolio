@@ -1,10 +1,21 @@
-import type { PointerEvent, ReactNode } from 'react'
+import type { CSSProperties, PointerEvent, ReactNode } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { content } from '../content'
 import Magnetic from './Magnetic'
+import RemixTitle, { type Take } from './RemixTitle'
 import { ArrowUpRightIcon } from './icons'
 
-const COLORS = ['dark', 'carbon']
+// Every project is remixed like one of the preloader's takes: its colours and the way its name is set.
+// bg: field, fg: body text, title: the name's ink, ac: tape and the main button.
+const TAKES: { take: Take; bg: string; fg: string; title: string; ac: string }[] = [
+  { take: 'felt', bg: '#15135c', fg: '#ffffff', title: '#ffffff', ac: '#ff8a1e' },
+  { take: 'script', bg: '#3c80ee', fg: '#141414', title: '#141414', ac: '#f3f3f1' },
+  { take: 'stretch', bg: '#7b4bd6', fg: '#ffffff', title: '#111014', ac: '#ffd23f' },
+  { take: 'vector', bg: '#2d2b7d', fg: '#ffffff', title: '#d8f03c', ac: '#d8f03c' },
+  { take: 'sticker', bg: '#161514', fg: '#f4f0e6', title: '#f4f0e6', ac: '#e5432f' },
+  { take: 'bubble', bg: '#19191b', fg: '#ffffff', title: '#ffffff', ac: '#ff7fdc' },
+  { take: 'cutout', bg: '#0d0d0d', fg: '#f5f3ee', title: '#0d0d0d', ac: '#f5f3ee' },
+]
 
 // Each project is a full screen. On wide screens they slide sideways while the section is pinned.
 export default function Projects() {
@@ -14,16 +25,17 @@ export default function Projects() {
       <h2 className="sr-only">Selected work</h2>
       <div className="work__pin">
         <div className="work__track">
-          {content.projects.map((project, i) => (
+          {content.projects.map((project, i) => {
+            const t = TAKES[i % TAKES.length]
+            return (
             <article
               key={project.id}
-              className={`project panel panel--${COLORS[i % COLORS.length]}`}
+              className="project"
+              style={{ '--bg': t.bg, '--fg': t.fg, '--title': t.title, '--ac': t.ac, '--tilt': (i % 2 ? 3 : -3) + 'deg' } as CSSProperties}
               aria-labelledby={`project-${project.id}`}
             >
               <div className="project__copy">
-                <h3 className="project__title" id={`project-${project.id}`}>
-                  {project.title}
-                </h3>
+                <RemixTitle take={t.take} text={project.title} seed={project.id} id={`project-${project.id}`} className="project__title" />
                 <p className="project__desc">{project.description}</p>
                 <ul className="project__tags" aria-label="Built with">
                   {project.tags.map((tag) => (
@@ -81,7 +93,8 @@ export default function Projects() {
                 <span>/{String(total).padStart(2, '0')}</span>
               </p>
             </article>
-          ))}
+            )
+          })}
         </div>
         <div className="work__progress" aria-hidden="true">
           <span />
